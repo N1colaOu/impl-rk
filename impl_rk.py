@@ -9,13 +9,12 @@ def F(x, f, c, h, A, y_cur, t_cur):
     return func
 
 def impl_rk(f, y0, t0, tend, h, tol, maxit):
-    n = y0.size
     A = np.array([[0.25, 0.25 - np.sqrt(3)/6],
                 [0.25 + np.sqrt(3)/6, 0.25]])
     c = np.array([0.5 - np.sqrt(3)/6, 0.5 + np.sqrt(3)/6])
     b = np.array([0.5, 0.5])
 
-    y_cur = np.atleast_1d(np.asarray(y0, dtype=np.double))
+    y_cur = y0.copy()
     t_cur = t0
     ts, ys = [t_cur], [y_cur.copy()]
     while tend > t_cur:    
